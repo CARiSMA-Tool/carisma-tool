@@ -91,6 +91,14 @@
             publisher="University of Koblenz - Institute for Software Technology - Research Group Software Engineering"
             targetModelType="UML2">
       </check>
+      <check
+            description="This check create a report for use case leads."
+            id="carisma.check.mltop10checks.usecaselead"
+            implementingClass="carisma.check.mltop10checks.usecaselead.UseCaseLeadCheck"
+            name="MLTop10 Use Case Lead"
+            publisher="University of Koblenz - Institute for Software Technology - Research Group Software Engineering"
+            targetModelType="UML2">
+      </check>
    </extension>
 
 </plugin>

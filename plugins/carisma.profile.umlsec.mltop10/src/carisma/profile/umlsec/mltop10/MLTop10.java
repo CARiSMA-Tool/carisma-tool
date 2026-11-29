@@ -8,7 +8,8 @@ public enum MLTop10 {
 
 	MLModel("MLModel"), AIApplication("AIApplication"), TrainingData("TrainingData"), FeedbackData("FeedbackData"),
 	AIAlgorithm("AIAlgorithm"), SecureAIService("SecureAIService"), TrainingDataServer("TrainingDataServer"),
-	Integrity("integrity"), Secrecy("secrecy"), SecureCommPath("SecureCommPath"), ThreatComments("ThreatComments");
+	Integrity("integrity"), Secrecy("secrecy"), SecureCommPath("SecureCommPath"), ThreatComments("ThreatComments"), AIScenario("AIScenario"), AIService("AIService")
+	;
 
 	private static final String PROFILE_NAME = "mltop10";
 	private static final String PROFILE_VERSION = "1";

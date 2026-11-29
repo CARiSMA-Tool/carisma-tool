@@ -120,6 +120,18 @@ public class Mltop10Switch<T> extends Switch<T> {
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
+			case Mltop10Package.AI_SCENARIO: {
+				AIScenario aiScenario = (AIScenario)theEObject;
+				T result = caseAIScenario(aiScenario);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
+			case Mltop10Package.AI_SERVICE: {
+				AIService aiService = (AIService)theEObject;
+				T result = caseAIService(aiService);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
 			default: return defaultCase(theEObject);
 		}
 	}
@@ -256,6 +268,36 @@ public class Mltop10Switch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseThreatComments(ThreatComments object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>AI Scenario</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>AI Scenario</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseAIScenario(AIScenario object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>AI Service</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>AI Service</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseAIService(AIService object) {
 		return null;
 	}
 

@@ -103,6 +103,24 @@ public interface Mltop10Factory extends EFactory {
 	ThreatComments createThreatComments();
 
 	/**
+	 * Returns a new object of class '<em>AI Scenario</em>'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return a new object of class '<em>AI Scenario</em>'.
+	 * @generated
+	 */
+	AIScenario createAIScenario();
+
+	/**
+	 * Returns a new object of class '<em>AI Service</em>'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return a new object of class '<em>AI Service</em>'.
+	 * @generated
+	 */
+	AIService createAIService();
+
+	/**
 	 * Returns the package supported by this factory.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
