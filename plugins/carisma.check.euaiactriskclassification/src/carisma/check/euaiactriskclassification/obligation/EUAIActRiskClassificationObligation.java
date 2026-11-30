@@ -7,6 +7,9 @@ import carisma.check.euaiactriskclassification.riskclass.EUAIActRiskClass;
 
 /**
  * Provides the obligations of the provider for each risk class.
+ * 
+ * @author Marc Neumann
+ * 
  */
 public class EUAIActRiskClassificationObligation {
 
@@ -66,7 +69,7 @@ public class EUAIActRiskClassificationObligation {
 			obligations.add(
 					"Ensure a sufficient level of AI literacy of the staff and other persons dealing with the operation and use of this AI system (Article 4).");
 			// the Article 50(1) and Article50(2) obligations are collected per use case in
-			// EUAIActRiskClassifier.checkLimitedRisk()
+			// checkLimitedRisk() in EUAIActRiskClassifier.java
 			break;
 		case Minimal:
 			obligations.add(

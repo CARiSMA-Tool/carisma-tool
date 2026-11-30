@@ -15,6 +15,9 @@ import carisma.profile.euaiactcompliance.EUAIActComplianceUtil;
 
 /**
  * Generates the technical documentation of an AI system according to Annex IV.
+ * 
+ * @author Marc Neumann
+ * 
  */
 public class EUAIActDocumentationGenerator {
 
@@ -158,9 +161,7 @@ public class EUAIActDocumentationGenerator {
 			documentMandatoryBoolean(foundDocumentation, missingDocumentation, this.aiSystem,
 					EUAIActCompliance.AISystem, "VisualDocumentation",
 					"Photographs or illustrations (visual documentation)", "Annex IV(1)(f)");
-		}
-		// TODO Annex I product
-		else if (this.highRisk) {
+		} else if (this.highRisk) {
 			addToNotes(notes, aiSystemName, "Photographs or illustrations (visual documentation)",
 					"Not applicable, because the AI system is not embedded in a product covered by Annex I.",
 					"Annex IV(1)(f)");

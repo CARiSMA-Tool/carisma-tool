@@ -26,7 +26,7 @@ import carisma.profile.euaiactcompliance.EUAIActCompliance;
 import carisma.profile.euaiactcompliance.EUAIActComplianceUtil;
 
 /**
- * Documents the AI systems of a UML model corresponding the EU AI Act.
+ * Documents the AI systems of a UML model according to the EU AI Act.
  * 
  * @author Marc Neumann
  *

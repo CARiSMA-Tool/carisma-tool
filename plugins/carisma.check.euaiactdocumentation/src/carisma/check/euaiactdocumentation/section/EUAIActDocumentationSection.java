@@ -1,5 +1,11 @@
 package carisma.check.euaiactdocumentation.section;
 
+/**
+ * The sections of the technical documentation according to Annex IV.
+ * 
+ * @author Marc Neumann
+ * 
+ */
 public enum EUAIActDocumentationSection {
 
 	GeneralDescriptionAISystem("Annex IV(1) General description of the AI system"),
@@ -19,10 +25,11 @@ public enum EUAIActDocumentationSection {
 
 	private final String readableName;
 
-	private EUAIActDocumentationSection(String readableName) {
+	EUAIActDocumentationSection(String readableName) {
 		this.readableName = readableName;
 	}
 
+	@Override
 	public String toString() {
 		return readableName;
 	}

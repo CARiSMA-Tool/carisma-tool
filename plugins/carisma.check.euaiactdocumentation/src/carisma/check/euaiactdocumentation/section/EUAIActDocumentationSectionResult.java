@@ -9,6 +9,9 @@ import java.util.List;
  * @param foundDocumentation   list of the documentation found in the model
  * @param missingDocumentation list of the missing documentation
  * @param notes                list of the notes
+ * 
+ * @author Marc Neumann
+ * 
  */
 public record EUAIActDocumentationSectionResult(EUAIActDocumentationSection sectionName,
 		List<String> foundDocumentation, List<String> missingDocumentation, List<String> notes) {

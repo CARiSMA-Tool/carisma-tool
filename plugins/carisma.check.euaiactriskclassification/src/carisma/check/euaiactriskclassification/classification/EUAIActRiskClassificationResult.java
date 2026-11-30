@@ -13,6 +13,9 @@ import carisma.check.euaiactriskclassification.riskclass.EUAIActRiskClass;
  * @param additionalObligations list of the additional obligations
  * @param notes                 list of the notes
  * @param annexISectionB        true if only Section B of Annex I applies
+ * 
+ * @author Marc Neumann
+ * 
  */
 public record EUAIActRiskClassificationResult(EUAIActRiskClass riskClass, List<String> reasons,
 		List<String> obligations, List<String> additionalObligations, List<String> notes, boolean annexISectionB) {

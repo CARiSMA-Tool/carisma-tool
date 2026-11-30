@@ -21,7 +21,7 @@ import carisma.profile.euaiactcompliance.EUAIActCompliance;
 import carisma.profile.euaiactcompliance.EUAIActComplianceUtil;
 
 /**
- * Classifies the AI systems of a UML model into the risk classes defined by the
+ * Classifies the AI systems modeled in an UML model into the risk classes defined by the
  * EU AI Act.
  * 
  * @author Marc Neumann
@@ -39,6 +39,7 @@ public class EUAIActRiskClassificationCheck implements CarismaCheckWithID {
 	
 	/**
 	 * AnalysisHost for report.
+	 * 
 	 */
 	private AnalysisHost analysisHost;
 

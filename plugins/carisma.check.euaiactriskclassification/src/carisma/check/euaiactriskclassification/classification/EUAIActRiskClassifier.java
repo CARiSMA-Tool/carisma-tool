@@ -14,6 +14,9 @@ import carisma.profile.euaiactcompliance.EUAIActComplianceUtil;
 
 /**
  * Classifies an AI system into a risk class of the EU AI Act.
+ * 
+ * @author Marc Neumann
+ * 
  */
 public class EUAIActRiskClassifier {
 
@@ -315,9 +318,8 @@ public class EUAIActRiskClassifier {
 						"The purpose is to verify the identity of a natural person, therefore not high risk.",
 						"Annex III(1)(a)");
 			} else {
-				// No area attribute exists here, therefore the stereotype itself is the area.
-				// Giving it as a constant also lets checkAnnexIIIException reach the Article
-				// 6(3) check instead of returning early
+				// No area attribute exists here, therefore the stereotype itself is the area
+				// attribute for better readability.
 				List<String> applicationArea = Arrays.asList("remote biometric identification");
 				if (!checkAnnexIIIException(uc, EUAIActCompliance.BiometricIdentification, applicationArea,
 						"Annex III(1)(a)", profiling, false, reasons, additionalObligations, notes)) {
