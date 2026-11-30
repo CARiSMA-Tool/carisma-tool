@@ -55,7 +55,7 @@ public class EUAIActRiskClassifier {
 			// Annex I Section B check according to Article 2(2)
 			List<String> productCategories = EUAIActComplianceUtil.getEnumValues(this.aiSystem,
 					EUAIActCompliance.ProductEmbedding, "ProductCategory");
-			List<String> annexISectionBList = Arrays.asList("CivilAviation", "TwoThreeWheelVehicle", "Agriculture",
+			List<String> annexISectionBList = Arrays.asList("CivilAviation", "TwoThreeWheelVehicle", "Agricultural",
 					"MarineEquipment", "RailSystem", "MotorVehicle", "MotorVehicleSafety", "UnmannedAircraft");
 			if (!productCategories.isEmpty()) {
 				if (annexISectionBList.containsAll(productCategories)) {
