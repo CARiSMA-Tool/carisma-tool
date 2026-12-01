@@ -135,5 +135,22 @@
       <genFeatures xsi:type="genmodel:GenFeature" createChild="false" ecoreFeature="ecore:EAttribute mltop10.ecore#//ThreatComments/OutputIntegrity"/>
       <genFeatures xsi:type="genmodel:GenFeature" createChild="false" ecoreFeature="ecore:EAttribute mltop10.ecore#//ThreatComments/TransferLearning"/>
     </genClasses>
+    <genClasses xsi:type="genmodel:GenClass" ecoreClass="mltop10.ecore#//AIScenario">
+      <genFeatures xsi:type="genmodel:GenFeature" notify="false" createChild="false"
+          propertySortChoices="true" ecoreFeature="ecore:EReference mltop10.ecore#//AIScenario/base_Model"/>
+      <genFeatures xsi:type="genmodel:GenFeature" createChild="false" ecoreFeature="ecore:EAttribute mltop10.ecore#//AIScenario/Name"/>
+      <genFeatures xsi:type="genmodel:GenFeature" createChild="false" ecoreFeature="ecore:EAttribute mltop10.ecore#//AIScenario/URL"/>
+    </genClasses>
+    <genClasses xsi:type="genmodel:GenClass" ecoreClass="mltop10.ecore#//AIService">
+      <genFeatures xsi:type="genmodel:GenFeature" createChild="false" ecoreFeature="ecore:EAttribute mltop10.ecore#//AIService/ServiceID"/>
+      <genFeatures xsi:type="genmodel:GenFeature" createChild="false" ecoreFeature="ecore:EAttribute mltop10.ecore#//AIService/ServiceName"/>
+      <genFeatures xsi:type="genmodel:GenFeature" createChild="false" ecoreFeature="ecore:EAttribute mltop10.ecore#//AIService/ProviderName"/>
+      <genFeatures xsi:type="genmodel:GenFeature" createChild="false" ecoreFeature="ecore:EAttribute mltop10.ecore#//AIService/AnalysisResultPath"/>
+      <genFeatures xsi:type="genmodel:GenFeature" createChild="false" ecoreFeature="ecore:EAttribute mltop10.ecore#//AIService/DiagramPath"/>
+      <genFeatures xsi:type="genmodel:GenFeature" createChild="false" ecoreFeature="ecore:EAttribute mltop10.ecore#//AIService/Type"/>
+      <genFeatures xsi:type="genmodel:GenFeature" createChild="false" ecoreFeature="ecore:EAttribute mltop10.ecore#//AIService/Description"/>
+      <genFeatures xsi:type="genmodel:GenFeature" notify="false" createChild="false"
+          propertySortChoices="true" ecoreFeature="ecore:EReference mltop10.ecore#//AIService/base_Package"/>
+    </genClasses>
   </genPackages>
 </genmodel:GenModel>

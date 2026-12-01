@@ -104,6 +104,14 @@ public class Mltop10AdapterFactory extends AdapterFactoryImpl {
 				return createThreatCommentsAdapter();
 			}
 			@Override
+			public Adapter caseAIScenario(AIScenario object) {
+				return createAIScenarioAdapter();
+			}
+			@Override
+			public Adapter caseAIService(AIService object) {
+				return createAIServiceAdapter();
+			}
+			@Override
 			public Adapter defaultCase(EObject object) {
 				return createEObjectAdapter();
 			}
@@ -246,6 +254,34 @@ public class Mltop10AdapterFactory extends AdapterFactoryImpl {
 	 * @generated
 	 */
 	public Adapter createThreatCommentsAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link mltop10.AIScenario <em>AI Scenario</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see mltop10.AIScenario
+	 * @generated
+	 */
+	public Adapter createAIScenarioAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link mltop10.AIService <em>AI Service</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see mltop10.AIService
+	 * @generated
+	 */
+	public Adapter createAIServiceAdapter() {
 		return null;
 	}
 

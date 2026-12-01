@@ -65,6 +65,8 @@ public class Mltop10FactoryImpl extends EFactoryImpl implements Mltop10Factory {
 			case Mltop10Package.FEEDBACK_DATA: return createFeedbackData();
 			case Mltop10Package.SECURE_COMM_PATH: return createSecureCommPath();
 			case Mltop10Package.THREAT_COMMENTS: return createThreatComments();
+			case Mltop10Package.AI_SCENARIO: return createAIScenario();
+			case Mltop10Package.AI_SERVICE: return createAIService();
 			default:
 				throw new IllegalArgumentException("The class '" + eClass.getName() + "' is not a valid classifier");
 		}
@@ -167,6 +169,28 @@ public class Mltop10FactoryImpl extends EFactoryImpl implements Mltop10Factory {
 	public ThreatComments createThreatComments() {
 		ThreatCommentsImpl threatComments = new ThreatCommentsImpl();
 		return threatComments;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public AIScenario createAIScenario() {
+		AIScenarioImpl aiScenario = new AIScenarioImpl();
+		return aiScenario;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public AIService createAIService() {
+		AIServiceImpl aiService = new AIServiceImpl();
+		return aiService;
 	}
 
 	/**

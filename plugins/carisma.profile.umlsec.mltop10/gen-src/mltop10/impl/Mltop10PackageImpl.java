@@ -4,6 +4,8 @@ package mltop10.impl;
 
 import mltop10.AIAlgorithm;
 import mltop10.AIApplication;
+import mltop10.AIScenario;
+import mltop10.AIService;
 import mltop10.FeedbackData;
 import mltop10.MLModel;
 import mltop10.Mltop10Factory;
@@ -95,6 +97,20 @@ public class Mltop10PackageImpl extends EPackageImpl implements Mltop10Package {
 	 * @generated
 	 */
 	private EClass threatCommentsEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass aiScenarioEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass aiServiceEClass = null;
 
 	/**
 	 * Creates an instance of the model <b>Package</b>, registered with
@@ -987,6 +1003,136 @@ public class Mltop10PackageImpl extends EPackageImpl implements Mltop10Package {
 	 * @generated
 	 */
 	@Override
+	public EClass getAIScenario() {
+		return aiScenarioEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EReference getAIScenario_Base_Model() {
+		return (EReference)aiScenarioEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getAIScenario_Name() {
+		return (EAttribute)aiScenarioEClass.getEStructuralFeatures().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getAIScenario_URL() {
+		return (EAttribute)aiScenarioEClass.getEStructuralFeatures().get(2);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EClass getAIService() {
+		return aiServiceEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getAIService_ServiceID() {
+		return (EAttribute)aiServiceEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getAIService_ServiceName() {
+		return (EAttribute)aiServiceEClass.getEStructuralFeatures().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getAIService_ProviderName() {
+		return (EAttribute)aiServiceEClass.getEStructuralFeatures().get(2);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getAIService_AnalysisResultPath() {
+		return (EAttribute)aiServiceEClass.getEStructuralFeatures().get(3);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getAIService_DiagramPath() {
+		return (EAttribute)aiServiceEClass.getEStructuralFeatures().get(4);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getAIService_Type() {
+		return (EAttribute)aiServiceEClass.getEStructuralFeatures().get(5);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getAIService_Description() {
+		return (EAttribute)aiServiceEClass.getEStructuralFeatures().get(6);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EReference getAIService_Base_Package() {
+		return (EReference)aiServiceEClass.getEStructuralFeatures().get(7);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Mltop10Factory getMltop10Factory() {
 		return (Mltop10Factory)getEFactoryInstance();
 	}
@@ -1100,6 +1246,21 @@ public class Mltop10PackageImpl extends EPackageImpl implements Mltop10Package {
 		createEAttribute(threatCommentsEClass, THREAT_COMMENTS__MODEL_THEFT);
 		createEAttribute(threatCommentsEClass, THREAT_COMMENTS__OUTPUT_INTEGRITY);
 		createEAttribute(threatCommentsEClass, THREAT_COMMENTS__TRANSFER_LEARNING);
+
+		aiScenarioEClass = createEClass(AI_SCENARIO);
+		createEReference(aiScenarioEClass, AI_SCENARIO__BASE_MODEL);
+		createEAttribute(aiScenarioEClass, AI_SCENARIO__NAME);
+		createEAttribute(aiScenarioEClass, AI_SCENARIO__URL);
+
+		aiServiceEClass = createEClass(AI_SERVICE);
+		createEAttribute(aiServiceEClass, AI_SERVICE__SERVICE_ID);
+		createEAttribute(aiServiceEClass, AI_SERVICE__SERVICE_NAME);
+		createEAttribute(aiServiceEClass, AI_SERVICE__PROVIDER_NAME);
+		createEAttribute(aiServiceEClass, AI_SERVICE__ANALYSIS_RESULT_PATH);
+		createEAttribute(aiServiceEClass, AI_SERVICE__DIAGRAM_PATH);
+		createEAttribute(aiServiceEClass, AI_SERVICE__TYPE);
+		createEAttribute(aiServiceEClass, AI_SERVICE__DESCRIPTION);
+		createEReference(aiServiceEClass, AI_SERVICE__BASE_PACKAGE);
 	}
 
 	/**
@@ -1226,6 +1387,21 @@ public class Mltop10PackageImpl extends EPackageImpl implements Mltop10Package {
 		initEAttribute(getThreatComments_ModelTheft(), theTypesPackage.getString(), "ModelTheft", null, 0, -1, ThreatComments.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEAttribute(getThreatComments_OutputIntegrity(), theTypesPackage.getString(), "OutputIntegrity", null, 0, -1, ThreatComments.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 		initEAttribute(getThreatComments_TransferLearning(), theTypesPackage.getString(), "TransferLearning", null, 0, -1, ThreatComments.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+
+		initEClass(aiScenarioEClass, AIScenario.class, "AIScenario", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEReference(getAIScenario_Base_Model(), theUMLPackage.getModel(), null, "base_Model", null, 0, 1, AIScenario.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getAIScenario_Name(), theTypesPackage.getString(), "Name", null, 1, 1, AIScenario.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getAIScenario_URL(), theTypesPackage.getString(), "URL", null, 1, 1, AIScenario.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+
+		initEClass(aiServiceEClass, AIService.class, "AIService", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEAttribute(getAIService_ServiceID(), theTypesPackage.getString(), "ServiceID", null, 1, 1, AIService.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getAIService_ServiceName(), theTypesPackage.getString(), "ServiceName", null, 1, 1, AIService.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getAIService_ProviderName(), theTypesPackage.getString(), "ProviderName", null, 1, 1, AIService.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getAIService_AnalysisResultPath(), theTypesPackage.getString(), "AnalysisResultPath", null, 1, 1, AIService.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getAIService_DiagramPath(), theTypesPackage.getString(), "DiagramPath", null, 1, 1, AIService.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getAIService_Type(), theTypesPackage.getString(), "Type", null, 1, 1, AIService.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEAttribute(getAIService_Description(), theTypesPackage.getString(), "Description", null, 1, 1, AIService.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
+		initEReference(getAIService_Base_Package(), theUMLPackage.getPackage(), null, "base_Package", null, 0, 1, AIService.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, !IS_ORDERED);
 
 		// Create resource
 		createResource(eNS_URI);

@@ -965,6 +965,161 @@ public interface Mltop10Package extends EPackage {
 	 */
 	int THREAT_COMMENTS_OPERATION_COUNT = 0;
 
+	/**
+	 * The meta object id for the '{@link mltop10.impl.AIScenarioImpl <em>AI Scenario</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see mltop10.impl.AIScenarioImpl
+	 * @see mltop10.impl.Mltop10PackageImpl#getAIScenario()
+	 * @generated
+	 */
+	int AI_SCENARIO = 9;
+
+	/**
+	 * The feature id for the '<em><b>Base Model</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AI_SCENARIO__BASE_MODEL = 0;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AI_SCENARIO__NAME = 1;
+
+	/**
+	 * The feature id for the '<em><b>URL</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AI_SCENARIO__URL = 2;
+
+	/**
+	 * The number of structural features of the '<em>AI Scenario</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AI_SCENARIO_FEATURE_COUNT = 3;
+
+	/**
+	 * The number of operations of the '<em>AI Scenario</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AI_SCENARIO_OPERATION_COUNT = 0;
+
+	/**
+	 * The meta object id for the '{@link mltop10.impl.AIServiceImpl <em>AI Service</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see mltop10.impl.AIServiceImpl
+	 * @see mltop10.impl.Mltop10PackageImpl#getAIService()
+	 * @generated
+	 */
+	int AI_SERVICE = 10;
+
+	/**
+	 * The feature id for the '<em><b>Service ID</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AI_SERVICE__SERVICE_ID = 0;
+
+	/**
+	 * The feature id for the '<em><b>Service Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AI_SERVICE__SERVICE_NAME = 1;
+
+	/**
+	 * The feature id for the '<em><b>Provider Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AI_SERVICE__PROVIDER_NAME = 2;
+
+	/**
+	 * The feature id for the '<em><b>Analysis Result Path</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AI_SERVICE__ANALYSIS_RESULT_PATH = 3;
+
+	/**
+	 * The feature id for the '<em><b>Diagram Path</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AI_SERVICE__DIAGRAM_PATH = 4;
+
+	/**
+	 * The feature id for the '<em><b>Type</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AI_SERVICE__TYPE = 5;
+
+	/**
+	 * The feature id for the '<em><b>Description</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AI_SERVICE__DESCRIPTION = 6;
+
+	/**
+	 * The feature id for the '<em><b>Base Package</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AI_SERVICE__BASE_PACKAGE = 7;
+
+	/**
+	 * The number of structural features of the '<em>AI Service</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AI_SERVICE_FEATURE_COUNT = 8;
+
+	/**
+	 * The number of operations of the '<em>AI Service</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AI_SERVICE_OPERATION_COUNT = 0;
+
 
 	/**
 	 * Returns the meta object for class '{@link mltop10.MLModel <em>ML Model</em>}'.
@@ -1860,6 +2015,147 @@ public interface Mltop10Package extends EPackage {
 	EAttribute getThreatComments_TransferLearning();
 
 	/**
+	 * Returns the meta object for class '{@link mltop10.AIScenario <em>AI Scenario</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for class '<em>AI Scenario</em>'.
+	 * @see mltop10.AIScenario
+	 * @generated
+	 */
+	EClass getAIScenario();
+
+	/**
+	 * Returns the meta object for the reference '{@link mltop10.AIScenario#getBase_Model <em>Base Model</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference '<em>Base Model</em>'.
+	 * @see mltop10.AIScenario#getBase_Model()
+	 * @see #getAIScenario()
+	 * @generated
+	 */
+	EReference getAIScenario_Base_Model();
+
+	/**
+	 * Returns the meta object for the attribute '{@link mltop10.AIScenario#getName <em>Name</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Name</em>'.
+	 * @see mltop10.AIScenario#getName()
+	 * @see #getAIScenario()
+	 * @generated
+	 */
+	EAttribute getAIScenario_Name();
+
+	/**
+	 * Returns the meta object for the attribute '{@link mltop10.AIScenario#getURL <em>URL</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>URL</em>'.
+	 * @see mltop10.AIScenario#getURL()
+	 * @see #getAIScenario()
+	 * @generated
+	 */
+	EAttribute getAIScenario_URL();
+
+	/**
+	 * Returns the meta object for class '{@link mltop10.AIService <em>AI Service</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for class '<em>AI Service</em>'.
+	 * @see mltop10.AIService
+	 * @generated
+	 */
+	EClass getAIService();
+
+	/**
+	 * Returns the meta object for the attribute '{@link mltop10.AIService#getServiceID <em>Service ID</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Service ID</em>'.
+	 * @see mltop10.AIService#getServiceID()
+	 * @see #getAIService()
+	 * @generated
+	 */
+	EAttribute getAIService_ServiceID();
+
+	/**
+	 * Returns the meta object for the attribute '{@link mltop10.AIService#getServiceName <em>Service Name</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Service Name</em>'.
+	 * @see mltop10.AIService#getServiceName()
+	 * @see #getAIService()
+	 * @generated
+	 */
+	EAttribute getAIService_ServiceName();
+
+	/**
+	 * Returns the meta object for the attribute '{@link mltop10.AIService#getProviderName <em>Provider Name</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Provider Name</em>'.
+	 * @see mltop10.AIService#getProviderName()
+	 * @see #getAIService()
+	 * @generated
+	 */
+	EAttribute getAIService_ProviderName();
+
+	/**
+	 * Returns the meta object for the attribute '{@link mltop10.AIService#getAnalysisResultPath <em>Analysis Result Path</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Analysis Result Path</em>'.
+	 * @see mltop10.AIService#getAnalysisResultPath()
+	 * @see #getAIService()
+	 * @generated
+	 */
+	EAttribute getAIService_AnalysisResultPath();
+
+	/**
+	 * Returns the meta object for the attribute '{@link mltop10.AIService#getDiagramPath <em>Diagram Path</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Diagram Path</em>'.
+	 * @see mltop10.AIService#getDiagramPath()
+	 * @see #getAIService()
+	 * @generated
+	 */
+	EAttribute getAIService_DiagramPath();
+
+	/**
+	 * Returns the meta object for the attribute '{@link mltop10.AIService#getType <em>Type</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Type</em>'.
+	 * @see mltop10.AIService#getType()
+	 * @see #getAIService()
+	 * @generated
+	 */
+	EAttribute getAIService_Type();
+
+	/**
+	 * Returns the meta object for the attribute '{@link mltop10.AIService#getDescription <em>Description</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Description</em>'.
+	 * @see mltop10.AIService#getDescription()
+	 * @see #getAIService()
+	 * @generated
+	 */
+	EAttribute getAIService_Description();
+
+	/**
+	 * Returns the meta object for the reference '{@link mltop10.AIService#getBase_Package <em>Base Package</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference '<em>Base Package</em>'.
+	 * @see mltop10.AIService#getBase_Package()
+	 * @see #getAIService()
+	 * @generated
+	 */
+	EReference getAIService_Base_Package();
+
+	/**
 	 * Returns the factory that creates the instances of the model.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2555,6 +2851,114 @@ public interface Mltop10Package extends EPackage {
 		 * @generated
 		 */
 		EAttribute THREAT_COMMENTS__TRANSFER_LEARNING = eINSTANCE.getThreatComments_TransferLearning();
+
+		/**
+		 * The meta object literal for the '{@link mltop10.impl.AIScenarioImpl <em>AI Scenario</em>}' class.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see mltop10.impl.AIScenarioImpl
+		 * @see mltop10.impl.Mltop10PackageImpl#getAIScenario()
+		 * @generated
+		 */
+		EClass AI_SCENARIO = eINSTANCE.getAIScenario();
+
+		/**
+		 * The meta object literal for the '<em><b>Base Model</b></em>' reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference AI_SCENARIO__BASE_MODEL = eINSTANCE.getAIScenario_Base_Model();
+
+		/**
+		 * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute AI_SCENARIO__NAME = eINSTANCE.getAIScenario_Name();
+
+		/**
+		 * The meta object literal for the '<em><b>URL</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute AI_SCENARIO__URL = eINSTANCE.getAIScenario_URL();
+
+		/**
+		 * The meta object literal for the '{@link mltop10.impl.AIServiceImpl <em>AI Service</em>}' class.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see mltop10.impl.AIServiceImpl
+		 * @see mltop10.impl.Mltop10PackageImpl#getAIService()
+		 * @generated
+		 */
+		EClass AI_SERVICE = eINSTANCE.getAIService();
+
+		/**
+		 * The meta object literal for the '<em><b>Service ID</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute AI_SERVICE__SERVICE_ID = eINSTANCE.getAIService_ServiceID();
+
+		/**
+		 * The meta object literal for the '<em><b>Service Name</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute AI_SERVICE__SERVICE_NAME = eINSTANCE.getAIService_ServiceName();
+
+		/**
+		 * The meta object literal for the '<em><b>Provider Name</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute AI_SERVICE__PROVIDER_NAME = eINSTANCE.getAIService_ProviderName();
+
+		/**
+		 * The meta object literal for the '<em><b>Analysis Result Path</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute AI_SERVICE__ANALYSIS_RESULT_PATH = eINSTANCE.getAIService_AnalysisResultPath();
+
+		/**
+		 * The meta object literal for the '<em><b>Diagram Path</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute AI_SERVICE__DIAGRAM_PATH = eINSTANCE.getAIService_DiagramPath();
+
+		/**
+		 * The meta object literal for the '<em><b>Type</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute AI_SERVICE__TYPE = eINSTANCE.getAIService_Type();
+
+		/**
+		 * The meta object literal for the '<em><b>Description</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute AI_SERVICE__DESCRIPTION = eINSTANCE.getAIService_Description();
+
+		/**
+		 * The meta object literal for the '<em><b>Base Package</b></em>' reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference AI_SERVICE__BASE_PACKAGE = eINSTANCE.getAIService_Base_Package();
 
 	}
 
