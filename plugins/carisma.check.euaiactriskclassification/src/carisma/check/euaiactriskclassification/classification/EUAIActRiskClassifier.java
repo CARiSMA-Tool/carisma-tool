@@ -25,7 +25,7 @@ public class EUAIActRiskClassifier {
 	/**
 	 * Creates the classifier for one AI system.
 	 *
-	 * @param aiSystem the component with the stereotype <<AISystem>>
+	 * @param aiSystem the component with the stereotype {@literal <<AISystem>>}
 	 */
 	public EUAIActRiskClassifier(Component aiSystem) {
 		this.aiSystem = aiSystem;
@@ -121,7 +121,7 @@ public class EUAIActRiskClassifier {
 	}
 
 	/**
-	 * Checks whether the use case is a prohibited AI practice according to Article
+	 * Checks if the use case is a prohibited AI practice according to Article
 	 * 5.
 	 *
 	 * @param uc                    the use case that is checked
@@ -179,7 +179,7 @@ public class EUAIActRiskClassifier {
 		}
 
 		// Article 5(1)(d) predicting criminal offences solely based on profiling of a
-		// naturale person
+		// natural person
 		if (EUAIActComplianceUtil.hasStereotype(uc, EUAIActCompliance.LawEnforcement)
 				&& EUAIActComplianceUtil.isTaggedValueTrue(uc, EUAIActCompliance.LawEnforcement,
 						"OffendingRiskAssessment")
@@ -295,7 +295,7 @@ public class EUAIActRiskClassifier {
 	}
 
 	/**
-	 * Checks whether the use case is high risk according to Article 6(2) and Annex
+	 * Checks if the use case is high risk according to Article 6(2) and Annex
 	 * III.
 	 *
 	 * @param uc                    the use case that is checked
@@ -495,7 +495,7 @@ public class EUAIActRiskClassifier {
 	}
 
 	/**
-	 * Checks whether the AI system is high risk according to Article 6(1) and Annex
+	 * Checks if the AI system is high risk according to Article 6(1) and Annex
 	 * I.
 	 *
 	 * @param reasons               list of the reasons for the classification
@@ -509,7 +509,7 @@ public class EUAIActRiskClassifier {
 
 		if (role == null) {
 			addToReasons(reasons, name,
-					"It is not specified whether the AI system is a component of a product or the product itself, therefore it is assumed to be high risk.",
+					"It is not specified if the AI system is a component of a product or the product itself, therefore it is assumed to be high risk.",
 					"Article 6(1)");
 			addToNotes(notes, name, "Set 'Role' under 'ProductEmbedding' to 'Component' or 'ProductItself'.",
 					"Article 6(1)");
@@ -568,7 +568,7 @@ public class EUAIActRiskClassifier {
 	}
 
 	/**
-	 * Checks whether an exception of Article 6(3) is in the area of application of
+	 * Checks if an exception of Article 6(3) is in the area of application of
 	 * Annex III.
 	 *
 	 * @param uc                    the use case that is checked
@@ -664,7 +664,7 @@ public class EUAIActRiskClassifier {
 	}
 
 	/**
-	 * Checks whether the use case is subject to the transparency obligations of
+	 * Checks if the use case is subject to the transparency obligations of
 	 * Article 50.
 	 *
 	 * @param uc                    the use case that is checked

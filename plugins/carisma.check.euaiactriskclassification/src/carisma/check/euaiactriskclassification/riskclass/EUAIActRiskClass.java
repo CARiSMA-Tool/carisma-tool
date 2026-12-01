@@ -1,8 +1,8 @@
 package carisma.check.euaiactriskclassification.riskclass;
 
 /**
- * Risk classes of the EU AI Act in the context of the risk classification
- * check.
+ * Risk classes of the EU AI Act (and undetermined risk class) in the context of
+ * the risk classification check.
  *
  * @author Marc Neumann
  */

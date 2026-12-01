@@ -28,7 +28,7 @@ public class EUAIActDocumentationGenerator {
 	 * Creates the generator for one AI system.
 	 *
 	 * @param aiSystem the component with the stereotype AISystem
-	 * @param highRisk true if the AI system is high risk
+	 * @param highRisk true if the AI system is high risk, false otherwise
 	 */
 	public EUAIActDocumentationGenerator(Component aiSystem, boolean highRisk) {
 		this.aiSystem = aiSystem;
@@ -38,7 +38,7 @@ public class EUAIActDocumentationGenerator {
 	/**
 	 * Generates all sections of the technical documentation according to Annex IV
 	 *
-	 * @return the results of all sections
+	 * @return the results of all sections. (found and missing entries of each section)
 	 */
 	public List<EUAIActDocumentationSectionResult> generateDocumentation() {
 		final List<EUAIActDocumentationSectionResult> sections = new ArrayList<>();
@@ -57,8 +57,8 @@ public class EUAIActDocumentationGenerator {
 	/**
 	 * Generates the Annex IV(1) section: The general description of the AI system.
 	 *
-	 * @return the result of the section
-	 */
+	 * @return the result of the section. (found and missing entries)
+	 */ 
 	private EUAIActDocumentationSectionResult generateGeneralDescriptionAISystem() {
 		String aiSystemName = this.aiSystem.getName();
 		List<String> foundDocumentation = new ArrayList<>();
@@ -90,7 +90,7 @@ public class EUAIActDocumentationGenerator {
 							+ String.join(", ", productCategories) + " of Annex I.");
 				} else {
 					addToNotes(notes, aiSystemName, "Purpose",
-							"It is not specified whether the AI system is a component of a product or the product itself. Set 'Role' under 'ProductEmbedding'.",
+							"It is not specified if the AI system is a component of a product or the product itself. Set 'Role' under 'ProductEmbedding'.",
 							"Annex IV(1)(a)");
 				}
 			}
@@ -184,7 +184,7 @@ public class EUAIActDocumentationGenerator {
 	 * Generates the Annex IV(2) section: The detailed description of the elements
 	 * of the AI system and of its development process.
 	 *
-	 * @return the result of the section
+	 * @return the result of the section. (found and missing entries)
 	 */
 	private EUAIActDocumentationSectionResult generateDetailedDescriptionAISystem() {
 		String aiSystemName = this.aiSystem.getName();
@@ -354,7 +354,7 @@ public class EUAIActDocumentationGenerator {
 	 * Generates the Annex IV(3) section: The detailed information about the
 	 * monitoring, functioning and control of the AI system.
 	 *
-	 * @return the result of the section
+	 * @return the result of the section. (found and missing entries)
 	 */
 	private EUAIActDocumentationSectionResult generateDetailedInformationAISystem() {
 		String aiSystemName = this.aiSystem.getName();
@@ -395,7 +395,7 @@ public class EUAIActDocumentationGenerator {
 	 * Generates the Annex IV(4) section: The appropriateness of the performance
 	 * metrics.
 	 *
-	 * @return the result of the section
+	 * @return the result of the section. (found and missing entries)
 	 */
 	private EUAIActDocumentationSectionResult generateDescriptionPerformanceMetrics() {
 		List<String> foundDocumentation = new ArrayList<>();
@@ -413,7 +413,7 @@ public class EUAIActDocumentationGenerator {
 	 * Generates the Annex IV(5) section: The risk management system according to
 	 * Article 9.
 	 *
-	 * @return the result of the section
+	 * @return the result of the section. (found and missing entries)
 	 */
 	private EUAIActDocumentationSectionResult generateDescriptionRiskManagement() {
 		String aiSystemName = this.aiSystem.getName();
@@ -469,7 +469,7 @@ public class EUAIActDocumentationGenerator {
 	 * Generates the Annex IV(6) section: The relevant changes made by the provider
 	 * through the lifecycle.
 	 *
-	 * @return the result of the section
+	 * @return the result of the section. (found and missing entries)
 	 */
 	private EUAIActDocumentationSectionResult generateDescriptionProviderRelevantChanges() {
 		List<String> foundDocumentation = new ArrayList<>();
@@ -487,7 +487,7 @@ public class EUAIActDocumentationGenerator {
 	 * Generates the Annex IV(7) section: The list of the applied harmonised
 	 * standards.
 	 *
-	 * @return the result of the section
+	 * @return the result of the section. (found and missing entries)
 	 */
 	private EUAIActDocumentationSectionResult generateListHarmonisedStandards() {
 		String aiSystemName = this.aiSystem.getName();
@@ -516,7 +516,7 @@ public class EUAIActDocumentationGenerator {
 	 * Generates the Annex IV(8) section: The copy of the EU declaration of
 	 * conformity according to Article 47.
 	 *
-	 * @return the result of the section
+	 * @return the result of the section. (found and missing entries)
 	 */
 	private EUAIActDocumentationSectionResult generateCopyEUConformityDeclaration() {
 		List<String> foundDocumentation = new ArrayList<>();
@@ -534,7 +534,7 @@ public class EUAIActDocumentationGenerator {
 	 * Generates the Annex IV(9) section: The system to evaluate the performance in
 	 * the post-market phase.
 	 *
-	 * @return the result of the section
+	 * @return the result of the section. (found and missing entries)
 	 */
 	private EUAIActDocumentationSectionResult generateDescriptionAISystemPostMarketPhase() {
 		List<String> foundDocumentation = new ArrayList<>();
@@ -599,7 +599,7 @@ public class EUAIActDocumentationGenerator {
 		missingDocumentation.add("'" + elementName + "' (" + reference + "): " + label + ": " + value);
 	}
 
-	void addToNotes(List<String> notes, String elementName, String label, String value, String reference) {
+	private void addToNotes(List<String> notes, String elementName, String label, String value, String reference) {
 		notes.add("'" + elementName + "' (" + reference + "): " + label + ": " + value);
 	}
 }

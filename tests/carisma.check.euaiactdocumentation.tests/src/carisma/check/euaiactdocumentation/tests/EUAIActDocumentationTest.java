@@ -29,6 +29,7 @@ import carisma.profile.euaiactcompliance.EUAIActComplianceUtil;
  * JUnit tests for the EU AI Act Documentation Check.
  *
  * @author Marc Neumann
+ * 
  */
 @SuppressWarnings("java:S5960")
 public class EUAIActDocumentationTest {
@@ -39,7 +40,7 @@ public class EUAIActDocumentationTest {
 	private Model model = null;
 
 	/**
-	 * loads the given UML test model
+	 * Loads the given UML test model.
 	 */
 	public final void loadModel(final String testmodelname) throws IOException {
 		File testmodelfile = new File(this.filepath + File.separator + testmodelname);
@@ -50,7 +51,7 @@ public class EUAIActDocumentationTest {
 	}
 
 	/**
-	 * returns the AI system of the model
+	 * Returns the AI system of the loaded model.
 	 */
 	private Component getAISystem() {
 		Set<Component> aiSystems = EUAIActComplianceUtil.getStereotypedElements(model, Component.class,
@@ -59,16 +60,15 @@ public class EUAIActDocumentationTest {
 	}
 
 	/**
-	 * generates the documentation of the AI system of the model
-	 *
+	 * Generates the documentation of the AI system of the loaded model.
 	 */
 	private List<EUAIActDocumentationSectionResult> generate(boolean highRisk) {
 		EUAIActDocumentationGenerator generator = new EUAIActDocumentationGenerator(getAISystem(), highRisk);
 		return generator.generateDocumentation();
 	}
 
-	/*
-	 * gets the section with the given section name.
+	/**
+	 * Returns the section with the given name.
 	 */
 	private EUAIActDocumentationSectionResult getSection(List<EUAIActDocumentationSectionResult> sections,
 			EUAIActDocumentationSection sectionName) {
@@ -80,8 +80,8 @@ public class EUAIActDocumentationTest {
 		return null;
 	}
 
-	/*
-	 * checks if any message contains the given legal reference
+	/**
+	 * Checks if any message contains the given reference.
 	 */
 	private boolean containsReference(List<String> messages, String reference) {
 		for (String message : messages) {
@@ -92,8 +92,8 @@ public class EUAIActDocumentationTest {
 		return false;
 	}
 
-	/*
-	 * test if all sections of high risk AI system documentation are generated
+	/**
+	 * Test if all sections of Annex IV are generated for a high risk AI system.
 	 */
 	@Test
 	public void testHighRiskAllSectionsGenerate() throws IOException {
@@ -107,8 +107,8 @@ public class EUAIActDocumentationTest {
 		this.modelres.unload();
 	}
 
-	/*
-	 * test for complete high risk AI system documentation
+	/**
+	 * Test for a high risk AI system with complete documentation.
 	 */
 	@Test
 	public void testHighRiskComplete() throws IOException {
@@ -124,8 +124,9 @@ public class EUAIActDocumentationTest {
 		this.modelres.unload();
 	}
 
-	/*
-	 * test for high risk AI system documentation without attributes
+
+	/**
+	 * Test for a high risk AI system with incomplete documentation.
 	 */
 	@Test
 	public void testHighRiskIncomplete() throws IOException {
@@ -143,8 +144,8 @@ public class EUAIActDocumentationTest {
 		this.modelres.unload();
 	}
 
-	/*
-	 * test for limited risk AI system documentation
+	/**
+	 * Test for a limited risk AI system, where no documentation is missing.
 	 */
 	@Test
 	public void testLimitedRisk() throws IOException {
@@ -159,8 +160,9 @@ public class EUAIActDocumentationTest {
 		this.modelres.unload();
 	}
 
-	/*
-	 * test for unacceptable risk AI system documentation
+	/**
+	 * Test for an unacceptable risk AI system, where no documentation is
+	 * generated.
 	 */
 	@Test
 	public void testUnacceptableRisk() throws IOException {
@@ -171,8 +173,8 @@ public class EUAIActDocumentationTest {
 		this.modelres.unload();
 	}
 
-	/*
-	 * test for minimal risk AI system documentation
+	/**
+	 * Test for a minimal risk AI system, where no documentation is generated.
 	 */
 	@Test
 	public void testMinimalRisk() throws IOException {

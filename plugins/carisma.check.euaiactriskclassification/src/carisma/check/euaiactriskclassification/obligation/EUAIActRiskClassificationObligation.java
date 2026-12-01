@@ -6,7 +6,8 @@ import java.util.List;
 import carisma.check.euaiactriskclassification.riskclass.EUAIActRiskClass;
 
 /**
- * Provides the obligations of the provider for each risk class.
+ * Provides the obligations of the provider for each risk class of the EU AI
+ * Act.
  * 
  * @author Marc Neumann
  * 

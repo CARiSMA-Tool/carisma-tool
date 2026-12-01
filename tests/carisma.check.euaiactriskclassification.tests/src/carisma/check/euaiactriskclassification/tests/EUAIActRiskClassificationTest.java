@@ -29,6 +29,7 @@ import carisma.profile.euaiactcompliance.EUAIActComplianceUtil;
  * JUnit tests for the EU AI Act risk classification.
  *
  * @author Marc Neumann
+ * 
  */
 @SuppressWarnings("java:S5960")
 public class EUAIActRiskClassificationTest {
@@ -39,7 +40,7 @@ public class EUAIActRiskClassificationTest {
 	private Model model = null;
 
 	/**
-	 * loads the given UML test model
+	 * Loads the given UML test model.
 	 */
 	public final void loadModel(final String testmodelname) throws IOException {
 		File testmodelfile = new File(this.filepath + File.separator + testmodelname);
@@ -50,7 +51,7 @@ public class EUAIActRiskClassificationTest {
 	}
 
 	/**
-	 * returns the AI system of the model
+	 * Returns the AI system of the loaded model.
 	 */
 	private Component getAISystem() {
 		Set<Component> aiSystems = EUAIActComplianceUtil.getStereotypedElements(model, Component.class,
@@ -58,8 +59,8 @@ public class EUAIActRiskClassificationTest {
 		return aiSystems.iterator().next();
 	}
 
-	/*
-	 * checks if any message contains the given legal reference
+	/**
+	 * Checks if any message contains the given reference.
 	 */
 	private boolean containsReference(List<String> messages, String reference) {
 		for (String message : messages) {
@@ -70,9 +71,9 @@ public class EUAIActRiskClassificationTest {
 		return false;
 	}
 
-	/*
-	 * test for unacceptable risk AI system with all prohibited practices of Art.
-	 * 5(1)(a) to 5(1)(f) and not specified
+	/**
+	 * Test for an unacceptable risk AI system with the prohibited practices of
+	 * Article 5(1)(a) to 5(1)(f), including not specified attributes.
 	 */
 	@Test
 	public void testUnacceptableRisk() throws IOException {
@@ -93,9 +94,9 @@ public class EUAIActRiskClassificationTest {
 		this.modelres.unload();
 	}
 
-	/*
-	 * test for high risk AI system with only safety component and test if all high
-	 * risk obligations are generated
+	/**
+	 * Test for a high risk AI system as safety component according to Annex I and
+	 * if all high risk obligations are generated.
 	 */
 	@Test
 	public void testHighRisk() throws IOException {
@@ -123,8 +124,8 @@ public class EUAIActRiskClassificationTest {
 		this.modelres.unload();
 	}
 
-	/*
-	 * test for high risk AI system with all Annex III areas
+	/**
+	 * Test for a high risk AI system with all areas of Annex III.
 	 */
 	@Test
 	public void testHighAnnexIII() throws IOException {
@@ -158,9 +159,9 @@ public class EUAIActRiskClassificationTest {
 	}
 
 	/*
-	 * test for limited risk AI system with transparency obligations of Art. 50(1)
+	 * Test for limited risk AI system with transparency obligations of Art. 50(1)
 	 * and 50(2) and their exceptions (obvious AI interaction, standard editing
-	 * only)
+	 * only).
 	 */
 	@Test
 	public void testLimitedRisk() throws IOException {
@@ -178,8 +179,8 @@ public class EUAIActRiskClassificationTest {
 		this.modelres.unload();
 	}
 
-	/*
-	 * test for minimal risk AI system
+	/**
+	 * Test for a minimal risk AI system.
 	 */
 	@Test
 	public void testMinimalRisk() throws IOException {
@@ -194,8 +195,9 @@ public class EUAIActRiskClassificationTest {
 		this.modelres.unload();
 	}
 
-	/*
-	 * test for undetermined risk AI system
+	/**
+	 * Test for an AI system without use case. The check fails, because no AI system
+	 * could be classified. (undetermined)
 	 */
 	@Test
 	public void testUndetermined() throws IOException {
@@ -205,12 +207,12 @@ public class EUAIActRiskClassificationTest {
 		assertEquals(EUAIActRiskClass.Undetermined, result.riskClass());
 		EUAIActRiskClassificationCheck check = new EUAIActRiskClassificationCheck();
 		TestHost analysisHost = new TestHost(this.modelres);
-		assertTrue(check.perform(null, analysisHost));
+		assertFalse(check.perform(null, analysisHost));
 		this.modelres.unload();
 	}
 
-	/*
-	 * tests for model without any AI system
+	/**
+	 * Test for a model without an AI system.
 	 */
 	@Test
 	public void testNoAISystem() throws IOException {

@@ -70,6 +70,14 @@ public class EUAIActDocumentationCheck implements CarismaCheckWithID {
 		return runCheck();
 	}
 
+	/**
+	 * Generates the technical documentation according to Article 11 and Annex IV
+	 * for each AI system of the model and reports the results.
+	 *
+	 * @return false if the model contains no AI system, a component has both
+	 *         stereotypes {@literal <<AISystem>>} and {@literal<<SelfDevelopedModel>>} applied or the
+	 *         documentation of a high risk AI system is incomplete, true otherwise
+	 */
 	public boolean runCheck() {
 		Set<Component> aiSystems = EUAIActComplianceUtil.getStereotypedElements(model, Component.class,
 				EUAIActCompliance.AISystem);

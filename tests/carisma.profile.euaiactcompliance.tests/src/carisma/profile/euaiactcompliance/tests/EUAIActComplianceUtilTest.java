@@ -28,6 +28,7 @@ import carisma.profile.euaiactcompliance.EUAIActComplianceUtil;
  * JUnit tests for the EU AI Act Compliance Util Class.
  *
  * @author Marc Neumann
+ * 
  */
 @SuppressWarnings("java:S5960")
 public class EUAIActComplianceUtilTest {
@@ -38,7 +39,7 @@ public class EUAIActComplianceUtilTest {
 	private Model model = null;
 
 	/**
-	 * loads the given UML test model
+	 * Loads the given UML test model
 	 */
 	public final void loadModel(final String testmodelname) throws IOException {
 		File testmodelfile = new File(this.filepath + File.separator + testmodelname);
@@ -49,7 +50,7 @@ public class EUAIActComplianceUtilTest {
 	}
 
 	/**
-	 * returns the element with the given name, type and stereotype from the loaded
+	 * Returns the element with the given name, type and stereotype from the loaded
 	 * model
 	 */
 	private <T extends NamedElement> T getElement(final String name, final Class<T> type,
@@ -62,9 +63,9 @@ public class EUAIActComplianceUtilTest {
 		return null;
 	}
 
-	/*
-	 * test for hasStereotype function with a specific stereotype and an element
-	 * without stereotype
+	/**
+	 * Test for hasStereotype with a specific stereotype, any stereotype and an
+	 * element without stereotype.
 	 */
 	@Test
 	public void testHasStereotype() throws IOException {
@@ -79,9 +80,9 @@ public class EUAIActComplianceUtilTest {
 		assertFalse(EUAIActComplianceUtil.hasStereotype(plain, null));
 	}
 
-	/*
-	 * test for getStereotypedElements function on the whole model and with the AI
-	 * system itself as start element
+	/**
+	 * Test for getStereotypedElements with the model and the AI system itself as
+	 * start element.
 	 */
 	@Test
 	public void testGetStereotypedElements() throws IOException {
@@ -95,9 +96,9 @@ public class EUAIActComplianceUtilTest {
 				.contains(full));
 	}
 
-	/*
-	 * test for isTaggedValueTrue function with true, false, unset and unknown
-	 * attribute
+	/**
+	 * Test for isTaggedValueTrue, isAnyTaggedValueTrue and getTrueTags with true,
+	 * false, unset and an unknown attribute.
 	 */
 	@Test
 	public void testBooleanTags() throws IOException {
@@ -111,7 +112,7 @@ public class EUAIActComplianceUtilTest {
 				EUAIActComplianceUtil.isTaggedValueTrue(fullSystem, EUAIActCompliance.AISystem, "VisualDocumentation"));
 		assertFalse(EUAIActComplianceUtil.isTaggedValueTrue(null, EUAIActCompliance.AISystem,
 				"CopyEUConformityDeclaration"));
-		assertFalse(EUAIActComplianceUtil.isTaggedValueTrue(fullSystem, EUAIActCompliance.AISystem, ""));
+		assertFalse(EUAIActComplianceUtil.isTaggedValueTrue(fullSystem, EUAIActCompliance.AISystem, "unknown"));
 
 		String[] tags = new String[] { "CopyEUConformityDeclaration", "VisualDocumentation" };
 		assertTrue(EUAIActComplianceUtil.isAnyTaggedValueTrue(fullSystem, EUAIActCompliance.AISystem, tags));
@@ -123,9 +124,9 @@ public class EUAIActComplianceUtilTest {
 		assertTrue(EUAIActComplianceUtil.getTrueTags(emptySystem, EUAIActCompliance.AISystem, tags).isEmpty());
 	}
 
-	/*
-	 * test for getEnumValue and getEnumValues functions with a single and a
-	 * multi-valued enumeration attribute, set and unset
+	/**
+	 * Test for getEnumValue and getEnumValues with a set and an unset enumeration
+	 * attribute.
 	 */
 	@Test
 	public void testEnumTags() throws IOException {
@@ -140,13 +141,13 @@ public class EUAIActComplianceUtilTest {
 
 		assertEquals(2, EUAIActComplianceUtil
 				.getEnumValues(fullSystem, EUAIActCompliance.ProductEmbedding, "ProductCategory").size());
-		assertTrue(EUAIActComplianceUtil.getEnumValues(emptySystem, EUAIActCompliance.AISystem, "ProductCategory")
-				.isEmpty());
+		assertTrue(EUAIActComplianceUtil
+				.getEnumValues(emptySystem, EUAIActCompliance.ProductEmbedding, "ProductCategory").isEmpty());
 	}
 
-	/*
-	 * test for getStringValue function with a set and an unset string attribute and
-	 * an element without stereotype
+	/**
+	 * Test for getStringValue with a set and an unset string attribute and an
+	 * element without stereotype.
 	 */
 	@Test
 	public void testStringTags() throws IOException {
@@ -163,9 +164,8 @@ public class EUAIActComplianceUtilTest {
 	}
 
 	/*
-	 * test for getConnectedElements function with connected elements via
-	 * containment, dependency and manifestation and an AI system without any
-	 * connections
+	 * Test for getConnectedElements with elements connected by containment,
+	 * dependency and manifestation and an AI system without connections.
 	 */
 	@Test
 	public void testGetConnectedElements() throws IOException {
@@ -194,9 +194,9 @@ public class EUAIActComplianceUtilTest {
 				.getConnectedElements(emptySystem, Artifact.class, EUAIActCompliance.TrainingData).isEmpty());
 	}
 
-	/*
-	 * test for getNestedComponents and getDependencyComponents functions with an AI
-	 * system with and without nested and dependent components
+	/**
+	 * Test for getNestedComponents and getDependencyComponents with an AI system
+	 * with and without nested and dependent components.
 	 */
 	@Test
 	public void testGetNestedAndDependencyComponents() throws IOException {
@@ -214,9 +214,9 @@ public class EUAIActComplianceUtilTest {
 		assertTrue(EUAIActComplianceUtil.getDependencyComponents(emptySystem).isEmpty());
 	}
 
-	/*
-	 * test for getUseCasePurposes function with use cases with and without EU AI
-	 * Act stereotype and an AI system without use cases
+	/**
+	 * Test for getUseCasePurposes with use cases with and without stereotype and an
+	 * AI system without use case.
 	 */
 	@Test
 	public void testGetUseCasePurposes() throws IOException {

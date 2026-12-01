@@ -21,8 +21,8 @@ import carisma.profile.euaiactcompliance.EUAIActCompliance;
 import carisma.profile.euaiactcompliance.EUAIActComplianceUtil;
 
 /**
- * Classifies the AI systems modeled in an UML model into the risk classes defined by the
- * EU AI Act.
+ * Classifies the AI systems modeled in an UML model into the risk classes
+ * defined by the EU AI Act.
  * 
  * @author Marc Neumann
  * 
@@ -36,7 +36,7 @@ public class EUAIActRiskClassificationCheck implements CarismaCheckWithID {
 	 * the model to check.
 	 */
 	private Model model = null;
-	
+
 	/**
 	 * AnalysisHost for report.
 	 * 
@@ -67,6 +67,13 @@ public class EUAIActRiskClassificationCheck implements CarismaCheckWithID {
 		return runCheck();
 	}
 
+	/**
+	 * Classifies each AI system of the model into a risk class of the EU AI Act and
+	 * reports the results.
+	 *
+	 * @return false if the model contains no AI system, at least one AI system is
+	 *         unacceptable risk or no AI system could be classified, true otherwise
+	 */
 	public boolean runCheck() {
 		Set<Component> aiSystems = EUAIActComplianceUtil.getStereotypedElements(model, Component.class,
 				EUAIActCompliance.AISystem);
@@ -164,17 +171,17 @@ public class EUAIActRiskClassificationCheck implements CarismaCheckWithID {
 			}
 
 		}
-		
+
 		if (allUndetermined) {
 			addInfo("");
-		    addError("None of the AI systems could be classified.");
+			addError("None of the AI systems could be classified.");
 			addInfo("");
 
 		}
 
 		return noUnacceptableRisk && !allUndetermined;
 	}
-	
+
 	private void addInfo(String message) {
 		this.analysisHost.addResultMessage(new AnalysisResultMessage(StatusType.INFO, message));
 	}
