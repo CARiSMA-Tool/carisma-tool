@@ -4,8 +4,7 @@ Bundle-Name: OWASP ML Security Top 10 Checks
 Bundle-SymbolicName: carisma.check.mltop10checks;singleton:=true
 Bundle-Vendor: University of Koblenz, RGSE
 Bundle-Version: 1.0.0.qualifier
-Export-Package: carisma.check.mltop10checks.aggregator,
- carisma.check.mltop10checks.aisupplychain,
+Export-Package: carisma.check.mltop10checks.aisupplychain,
  carisma.check.mltop10checks.common,
  carisma.check.mltop10checks.datapoisoning,
  carisma.check.mltop10checks.inputmanipulation,
@@ -17,6 +16,8 @@ Export-Package: carisma.check.mltop10checks.aggregator,
  carisma.check.mltop10checks.outputintegrity,
  carisma.check.mltop10checks.transferlearning,
  carisma.check.mltop10checks.usecaselead
-Require-Bundle: carisma.profile.umlsec.mltop10
+Require-Bundle: carisma.profile.umlsec.mltop10,
+ org.eclipse.core.resources,
+ carisma.check.uconpolicycreation
 Automatic-Module-Name: carisma.check.mltop10checks
 Bundle-RequiredExecutionEnvironment: JavaSE-21
