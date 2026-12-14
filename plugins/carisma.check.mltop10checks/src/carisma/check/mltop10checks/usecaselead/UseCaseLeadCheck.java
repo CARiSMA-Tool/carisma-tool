@@ -109,7 +109,7 @@ public class UseCaseLeadCheck extends AbstractMLTop10Check implements CarismaChe
 			Path outputPath = modelPath.resolveSibling("UseCaseLeadReport.json");
 
 			Files.write(outputPath, bytes);
-			this.addInfo("JSON report created: " + outputPath + "Please refresh your project!");
+			this.addInfo("JSON report created: " + outputPath + " Please refresh your project!");
 
 		} catch (Exception e) {
 			this.addError("Could not create JSON report: " + e);
