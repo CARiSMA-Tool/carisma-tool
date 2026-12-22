@@ -1,11 +1,13 @@
 package carisma.check.mltop10checks.modelpoisoning;
 
+import java.util.Map;
 import java.util.Set;
 
 import org.eclipse.uml2.uml.Artifact;
 
 import carisma.check.mltop10checks.common.AbstractMLTop10ThreatCheck;
 import carisma.core.checks.CarismaCheckWithID;
+import carisma.core.checks.CheckParameter;
 import carisma.profile.umlsec.mltop10.MLTop10;
 import carisma.profile.umlsec.mltop10.MLTop10Util;
 
@@ -24,7 +26,7 @@ public class ModelPoisoningCheck extends AbstractMLTop10ThreatCheck implements C
 	public static final String THREAT_NAME = "MLTop10 Model Poisoning Attack";
 
 	@Override
-	public boolean runCheck() {
+	public boolean runCheck(Map<String, CheckParameter> parameters) {
 
 		// ---------------------------------------------------------
 		// populate collections

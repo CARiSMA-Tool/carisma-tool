@@ -96,9 +96,9 @@ public abstract class AbstractMLTop10Check implements CarismaCheck {
 			return false;
 		}
 		this.modelEl = (Model) currentModel.getContents().get(0);
-		return runCheck();
+		return runCheck(parameters);
 	}
 
-	public abstract boolean runCheck();
+	public abstract boolean runCheck(Map<String, CheckParameter> parameters);
 
 }

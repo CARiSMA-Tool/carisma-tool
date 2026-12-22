@@ -22,7 +22,7 @@ public abstract class AbstractMLTop10ThreatCheck extends AbstractMLTop10Check {
 		if(this.modelEl == null) {
 			return false;
 		}
-		runCheck(); 
+		runCheck(parameters); 
 		String comment = MLTop10Util.getTaggedValueString(modelEl, MLTop10.ThreatComments,
 				this.getThreatCommentAttribute());
 		if (!warningDetected) {

@@ -3,6 +3,7 @@ package carisma.check.mltop10checks.usecaselead;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -14,7 +15,10 @@ import org.eclipse.uml2.uml.Package;
 import org.json.JSONObject;
 
 import carisma.check.mltop10checks.common.AbstractMLTop10Check;
+import carisma.core.analysis.BooleanParameter;
+import carisma.core.analysis.FolderParameter;
 import carisma.core.checks.CarismaCheckWithID;
+import carisma.core.checks.CheckParameter;
 import carisma.core.util.Utils;
 import carisma.profile.umlsec.mltop10.MLTop10;
 import carisma.profile.umlsec.mltop10.MLTop10Util;
@@ -31,9 +35,12 @@ public class UseCaseLeadCheck extends AbstractMLTop10Check implements CarismaChe
 
 	public static final String CHECK_ID = "carisma.check.mltop10checks.usecaselead";
 	public static final String CHECK_NAME = "MLTop10 Use Case Lead Check";
+	private static final String REPORT_OUTPUT_FOLDER = "carisma.check.mltop10checks.usecaseleadreport.outputFolder";
+	private static final String REPORT_FILENAME = "AI-Scenario-Description.json";
+	private static final String REPORT_WITH_TIMESTAMP_KEY = "carisma.check.mltop10checks.addTimeStampToFileName";
 
 	@Override
-	public boolean runCheck() {
+	public boolean runCheck(Map<String, CheckParameter> parameters) {
 
 		// ---------------------------------------------------------
 		Set<Package> aiservice = MLTop10Util.getStereotypedElements(modelEl, Package.class, MLTop10.AIService);
@@ -92,33 +99,26 @@ public class UseCaseLeadCheck extends AbstractMLTop10Check implements CarismaChe
 		for (Model el : aiscenarios) {
 			String name = MLTop10Util.getTaggedValueString(el, MLTop10.AIScenario, "Name");
 			String url = MLTop10Util.getTaggedValueString(el, MLTop10.AIScenario, "URL");
-
 			aiScenario.put("name", name);
 			aiScenario.put("url", url);
 		}
 
 		aiScenario.put("aiservices", aiServices);
-		JSONObject report = new JSONObject(aiScenario);
+		byte[] bytes = new JSONObject(aiScenario).toString().getBytes(StandardCharsets.UTF_8);
+		String filename = ((BooleanParameter) parameters.get(REPORT_WITH_TIMESTAMP_KEY)).getValue()
+				? Utils.getISOTimestamp() + "-" + REPORT_FILENAME
+				: REPORT_FILENAME;
+		Path outputPath = Paths.get(((FolderParameter) parameters.get(REPORT_OUTPUT_FOLDER)).getValue().toString(),
+				filename);
 
 		try {
-			byte[] bytes = report.toString().getBytes(StandardCharsets.UTF_8);
-
-			Path modelPath = Path.of(modelEl.eResource().getURI().toString());
-
-			Path outputPath = modelPath.resolveSibling(Utils.getISOTimestamp() + "-AI-Scenario-Description.json");
-
 			Files.write(outputPath, bytes);
-			this.addInfo("JSON report created: " + outputPath + " Please refresh your project!");
-
+			this.addInfo("JSON report created: " + outputPath);
+			return true;
 		} catch (Exception e) {
 			this.addError("Could not create JSON report: " + e);
 			return false;
 		}
-
-		// ---------------------------------------------------------
-		// Overall result
-
-		return true;
 	}
 
 	@Override
