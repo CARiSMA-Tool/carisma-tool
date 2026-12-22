@@ -15,6 +15,7 @@ import org.json.JSONObject;
 
 import carisma.check.mltop10checks.common.AbstractMLTop10Check;
 import carisma.core.checks.CarismaCheckWithID;
+import carisma.core.util.Utils;
 import carisma.profile.umlsec.mltop10.MLTop10;
 import carisma.profile.umlsec.mltop10.MLTop10Util;
 
@@ -104,7 +105,7 @@ public class UseCaseLeadCheck extends AbstractMLTop10Check implements CarismaChe
 
 			Path modelPath = Path.of(modelEl.eResource().getURI().toString());
 
-			Path outputPath = modelPath.resolveSibling("UseCaseLeadReport.json");
+			Path outputPath = modelPath.resolveSibling(Utils.getISOTimestamp() + "-AI-Scenario-Description.json");
 
 			Files.write(outputPath, bytes);
 			this.addInfo("JSON report created: " + outputPath + " Please refresh your project!");
