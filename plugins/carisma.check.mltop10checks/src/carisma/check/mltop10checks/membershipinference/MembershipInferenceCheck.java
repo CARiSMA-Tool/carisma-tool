@@ -9,7 +9,7 @@ import org.eclipse.uml2.uml.Dependency;
 import org.eclipse.uml2.uml.Deployment;
 import org.eclipse.uml2.uml.Node;
 
-import carisma.check.mltop10checks.common.AbstractMLTop10Check;
+import carisma.check.mltop10checks.common.AbstractMLTop10ThreatCheck;
 import carisma.core.checks.CarismaCheckWithID;
 import carisma.profile.umlsec.mltop10.MLTop10;
 import carisma.profile.umlsec.mltop10.MLTop10Util;
@@ -22,7 +22,7 @@ import carisma.profile.umlsec.mltop10.MLTop10Util;
  *
  */
 
-public class MembershipInferenceCheck extends AbstractMLTop10Check implements CarismaCheckWithID {
+public class MembershipInferenceCheck extends AbstractMLTop10ThreatCheck implements CarismaCheckWithID {
 
 	public static final String CHECK_ID = "carisma.check.mltop10checks.membershipinference";
 	public static final String CHECK_NAME = "MLTop10 Membership Inference Attack Check";

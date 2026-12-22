@@ -30,8 +30,6 @@ public class UseCaseLeadCheck extends AbstractMLTop10Check implements CarismaChe
 
 	public static final String CHECK_ID = "carisma.check.mltop10checks.usecaselead";
 	public static final String CHECK_NAME = "MLTop10 Use Case Lead Check";
-	public static final String THREAT_COMMENT_ATTRIBUTE = "UseCaseLead";
-	public static final String THREAT_NAME = "MLTop10 Use Case Lead";
 
 	@Override
 	public boolean runCheck() {
@@ -130,16 +128,6 @@ public class UseCaseLeadCheck extends AbstractMLTop10Check implements CarismaChe
 	@Override
 	public String getName() {
 		return CHECK_NAME;
-	}
-
-	@Override
-	public String getThreatCommentAttribute() {
-		return THREAT_COMMENT_ATTRIBUTE;
-	}
-
-	@Override
-	public String getThreatName() {
-		return THREAT_NAME;
 	}
 
 }

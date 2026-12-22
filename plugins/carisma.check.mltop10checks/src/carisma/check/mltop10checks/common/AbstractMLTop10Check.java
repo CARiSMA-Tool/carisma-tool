@@ -12,8 +12,6 @@ import carisma.core.analysis.result.AnalysisResultMessage;
 import carisma.core.analysis.result.StatusType;
 import carisma.core.checks.CarismaCheck;
 import carisma.core.checks.CheckParameter;
-import carisma.profile.umlsec.mltop10.MLTop10;
-import carisma.profile.umlsec.mltop10.MLTop10Util;
 
 /**
  * Abstract super class for the ML Security Top 10 checks.
@@ -53,8 +51,34 @@ public abstract class AbstractMLTop10Check implements CarismaCheck {
 		//this.errorDetected = true;
 	}
 
+	/**
+	 * Loads and returns the Model or return null, if an error occurred.
+	 * 
+	 * @param host
+	 * @return Model that has been loaded, null if an error was detected. 
+	 */
+	public Model loadModel(AnalysisHost host) {
+		if (host != null) {
+			this.analysisHost = host;
+		} else {
+			this.analysisHost = new DummyHost(true);
+		}
+		Resource currentModel = this.analysisHost.getAnalyzedModel();
+		if (currentModel.getContents().isEmpty()) {
+			this.addError("Empty model");
+			this.analysisHost.appendLineToReport("Empty model");
+			return null;
+		}
+		if (!(currentModel.getContents().get(0) instanceof Package)) {
+			this.addError("Content is not a model!");
+			this.analysisHost.appendLineToReport("Content is not a model!");
+			return null;
+		}
+		return (Model) currentModel.getContents().get(0);
+	}
+	
 	@Override
-	public final boolean perform(final Map<String, CheckParameter> parameters, final AnalysisHost newHost) {
+	public boolean perform(final Map<String, CheckParameter> parameters, final AnalysisHost newHost) {
 		if (newHost != null) {
 			this.analysisHost = newHost;
 		} else {
@@ -72,34 +96,9 @@ public abstract class AbstractMLTop10Check implements CarismaCheck {
 			return false;
 		}
 		this.modelEl = (Model) currentModel.getContents().get(0);
-		runCheck(); 
-		String comment = MLTop10Util.getTaggedValueString(modelEl, MLTop10.ThreatComments,
-				this.getThreatCommentAttribute());
-		if (!warningDetected) {
-			this.addInfo("=> No vulnerabilities for " + getThreatName() + " detected.");
-			if (comment != null && !comment.isEmpty()) {
-				this.addInfo("The check did pass and there is an additional comment on the check:");
-				this.addInfo(comment);
-			}			
-			return true;
-		} else{
-			if (comment != null && !comment.isEmpty()) {
-				this.addWarning("The check did not pass, however there is a comment on the check:");
-				this.addWarning(comment);
-				return true;
-			} else {
-				this.addError("=> An " + getThreatName() + " is potentially possible and there is no additional comment on that threat!");
-				return false;
-			}
-			
-
-		} 		
+		return runCheck();
 	}
 
 	public abstract boolean runCheck();
-
-	public abstract String getThreatCommentAttribute();
-	
-	public abstract String getThreatName();
 
 }

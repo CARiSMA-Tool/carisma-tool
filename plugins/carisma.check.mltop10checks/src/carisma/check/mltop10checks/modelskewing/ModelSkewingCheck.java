@@ -4,7 +4,7 @@ import java.util.Set;
 
 import org.eclipse.uml2.uml.Artifact;
 
-import carisma.check.mltop10checks.common.AbstractMLTop10Check;
+import carisma.check.mltop10checks.common.AbstractMLTop10ThreatCheck;
 import carisma.core.checks.CarismaCheckWithID;
 import carisma.profile.umlsec.mltop10.MLTop10;
 import carisma.profile.umlsec.mltop10.MLTop10Util;
@@ -17,7 +17,7 @@ import carisma.profile.umlsec.mltop10.MLTop10Util;
  *
  */
 
-public class ModelSkewingCheck extends AbstractMLTop10Check implements CarismaCheckWithID {
+public class ModelSkewingCheck extends AbstractMLTop10ThreatCheck implements CarismaCheckWithID {
 
 	public static final String CHECK_ID = "carisma.check.mltop10checks.modelskewing";
 	public static final String CHECK_NAME = "MLTop10 Model Skewing Attack Check";
